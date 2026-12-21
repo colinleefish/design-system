@@ -1,0 +1,28 @@
+{
+  "name": "@colinleefish/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Primer-based styles and templates for Colin's desktop and web products",
+  "type": "module",
+  "exports": {
+    "./styles": "./styles/index.css"
+  },
+  "files": [
+    "styles",
+    "DESIGN.md",
+    "templates"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node scripts/check.js"
+  },
+  "dependencies": {
+    "@primer/primitives": "^11.10.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.5"
+  }
+}

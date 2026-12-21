@@ -1,0 +1,26 @@
+/* Place .ds and the Primer theme attributes on the same element. */
+.ds {
+  --ds-font: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ds-display: var(--ds-font);
+  --ds-mono: var(--fontStack-monospace);
+  --ds-surface: var(--bgColor-default);
+  --ds-subtle: var(--bgColor-muted);
+  --ds-text: var(--fgColor-default);
+  --ds-muted: var(--fgColor-muted);
+  --ds-line: var(--borderColor-default);
+  --ds-accent: var(--fgColor-accent);
+  --ds-action: var(--bgColor-accent-emphasis);
+  --ds-on-action: var(--fgColor-onEmphasis);
+  --ds-radius: var(--base-size-6);
+  --ds-gap: var(--base-size-8);
+  --ds-control: var(--base-size-32);
+  font: 400 .875rem/1.5 var(--ds-font);
+  color: var(--ds-text);
+  background: var(--ds-surface);
+}
+.ds[data-color-mode="light"] { color-scheme: light }
+.ds[data-color-mode="dark"] { color-scheme: dark }
+.ds[data-color-mode="auto"] { color-scheme: light dark }
+/* Keep rem-based Primer sizes relative to the user's browser preference. */
+:root.ds { font-size: 100% }
+:root.ds body { font-size: .875rem }

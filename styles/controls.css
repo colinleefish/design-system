@@ -1,0 +1,30 @@
+.ds-button, .ds-input {
+  box-sizing: border-box;
+  min-height: var(--ds-control);
+  padding: 4px 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  font: inherit;
+  color: var(--ds-text);
+  background: var(--ds-surface);
+}
+.ds-button {
+  background: var(--ds-subtle);
+  font-weight: 500;
+  cursor: pointer;
+}
+.ds-button[data-primary] {
+  background: var(--ds-action);
+  border-color: transparent;
+  color: var(--ds-on-action);
+}
+.ds-button:hover:enabled { filter: brightness(.94) }
+.ds-button:active:enabled { transform: translateY(1px) }
+.ds-button:disabled, .ds-input:disabled { opacity: .55; cursor: not-allowed }
+.ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
+.ds-panel {
+  border: 1px solid var(--ds-line);
+  border-radius: calc(var(--ds-radius) * 2);
+  background: var(--ds-surface);
+  padding: calc(var(--ds-gap) * 2);
+}

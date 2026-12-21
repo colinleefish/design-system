@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <title>Form and rhythm</title>
+  <defs>
+    <linearGradient id="ink" x2=".8" y2="1">
+      <stop stop-color="#151b39"/><stop offset="1" stop-color="#080e21"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2="1" y2=".4">
+      <stop stop-color="#6175fc"/><stop offset=".55" stop-color="#b0baff"/><stop offset="1" stop-color="#65efd4"/>
+    </linearGradient>
+    <path id="loop" d="M-320 0 C-320-300 205-505 330-130 S-320 380-320 0Z"/>
+    <g id="fan">
+      <use href="#loop"/><use href="#loop" transform="rotate(4)"/>
+      <use href="#loop" transform="rotate(8)"/><use href="#loop" transform="rotate(12)"/>
+      <use href="#loop" transform="rotate(16)"/><use href="#loop" transform="rotate(20)"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#ink)"/>
+  <g transform="translate(1160 456)" fill="none" stroke="url(#ribbon)" stroke-width="2.5">
+    <use href="#fan"/><use href="#fan" transform="rotate(24) scale(.96)"/>
+    <use href="#fan" transform="rotate(48) scale(.92)"/><use href="#fan" transform="rotate(72) scale(.88)"/>
+    <use href="#fan" transform="rotate(96) scale(.84)"/><use href="#fan" transform="rotate(120) scale(.80)"/>
+    <use href="#fan" transform="rotate(144) scale(.76)"/><use href="#fan" transform="rotate(168) scale(.72)"/>
+  </g>
+  <g fill="#f5f7ff" font-family="system-ui, sans-serif">
+    <text x="100" y="121" font-size="26" letter-spacing="5" fill="#aab9ff">DESIGN STUDIES</text>
+    <g font-size="124" font-weight="650" letter-spacing="-3">
+      <text id="headline" x="92" y="424">Form and</text>
+      <text id="second" x="92" y="558">rhythm.</text>
+    </g>
+    <text x="100" y="794" font-size="30">A study in repetition</text>
+    <text x="1500" y="794" text-anchor="end" font-size="26" font-family="monospace">01 / 03</text>
+  </g>
+</svg>
