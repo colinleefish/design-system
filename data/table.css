@@ -1,0 +1,77 @@
+* {box-sizing:border-box}
+body {margin:auto;max-width:1360px;padding:0 3vw 32px}
+header,nav,.note,.title,.tools,footer,.group {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header {padding:16px 0;font-weight:600}
+header span {margin:auto;font-size:12px;color:var(--ds-muted)}
+a {text-decoration:none;color:inherit}
+nav {gap:4px;border-block:1px solid var(--ds-line);padding:7px 0}
+nav a {font-size:13px;padding:5px 10px;border-radius:5px}
+nav a:hover {background:var(--ds-subtle)}
+nav a[aria-current] {background:var(--ds-text);color:white}
+.note {margin:12px 0;color:var(--ds-muted);font-size:12px}
+.note b {color:var(--ds-text)}
+main {
+ --bg:var(--ds-surface);--fg:var(--ds-text);--muted:var(--ds-muted);--edge:var(--ds-line);
+ --panel:var(--ds-subtle);--primary:var(--ds-action);--active:var(--bgColor-accent-muted);
+ --r:6px;--line:#e5e8eb;--row:32px;--hover:#f3f7fb;--ok:#177344;--warn:#945400;--bad:#c12831;
+ background:var(--bg);color:var(--fg);padding:20px;border:1px solid var(--edge);border-radius:var(--r);
+ font:13px/1.45 var(--ds-font);font-variant-numeric:tabular-nums
+}
+.title {gap:14px;margin-bottom:16px}
+.title span, footer, dialog p {color:var(--muted);font-size:12px}
+h1,h2 {font-size:21px;line-height:1.4;margin:0;letter-spacing:-.03em}
+button,input,select {font:inherit;color:inherit;border-radius:var(--r);border:1px solid var(--edge);background:var(--bg);height:32px;padding:0 10px}
+button,select {cursor:pointer}
+button:disabled {opacity:.45;cursor:default}
+button:enabled:hover {background:var(--hover)}
+button:focus-visible {outline-offset:-2px!important}
+#csv {margin-left:auto;color:var(--on,white);background:var(--primary);border-color:transparent;font-weight:600}
+#csv:hover {filter:brightness(.93)}
+.tools {margin-bottom:12px}
+.group {gap:0;margin-right:auto;flex-wrap:nowrap}
+.group button {border-radius:0;margin-left:-1px}
+.group button:first-child {border-radius:var(--r) 0 0 var(--r);margin:0}
+.group button:last-child {border-radius:0 var(--r) var(--r) 0}
+button[aria-pressed=true] {background:var(--active);font-weight:600;position:relative}
+input {width:205px;min-width:0}
+input::placeholder {color:var(--muted)}
+.frame {border:1px solid var(--edge);border-radius:var(--r);overflow:auto;max-height:65vh}
+table {border-spacing:0;white-space:nowrap;width:100%;text-align:left}
+th,td {padding:0 14px;border-bottom:1px solid var(--line);height:var(--row)}
+th {position:sticky;top:0;z-index:2;background:var(--panel);color:var(--muted);font-weight:600;font-size:12px}
+th:nth-child(n+4),td:nth-child(n+4) {text-align:right}
+th button,td button {font:inherit;border:0;background:none;padding:0;height:calc(var(--row) - 2px)}
+th[aria-sort=ascending],th[aria-sort=descending] {color:var(--fg)}
+td button {font-weight:550}
+td button:hover {text-decoration:underline}
+tr:last-child td {border-bottom:none}
+tbody tr {background:var(--bg)}
+tbody tr:hover,tbody tr:focus-within {background:var(--hover)}
+td:first-child,th:first-child {position:sticky;left:0;z-index:1}
+td:first-child {background:inherit}
+th:first-child {z-index:3}
+td span::before {content:'';width:7px;height:7px;display:inline-block;background:currentColor;border-radius:50%;margin-right:7px;vertical-align:2px}
+.s1 {color:var(--ok)} .s2 {color:var(--warn)} .s3 {color:var(--bad)}
+td svg {display:block;width:88px;height:24px;margin-left:auto}
+footer {margin-top:12px;gap:12px}
+footer span:first-child {margin-right:auto}
+footer button {height:28px}
+dialog {width:min(420px,94vw);border:1px solid var(--edge);border-radius:var(--r);padding:24px;color:var(--fg);background:var(--bg)}
+dialog::backdrop {background:#12161b55}
+dialog form {float:right}
+#chart {margin-block:20px;background:var(--panel)}
+@media(max-width:740px){
+ body {padding:0 10px 16px}
+ header {justify-content:space-between}
+ header span {display:none}
+ nav a {padding:4px 6px}
+ main {padding:10px}
+ .title {gap:6px}
+ .title span {order:3;width:100%}
+ .group {width:100%}
+ .group button {padding:0 4px;flex:1;white-space:nowrap;font-size:12px}
+ input {flex:1 1 120px}
+ th,td {padding:0 8px}
+ footer {gap:6px}
+ footer button {padding:0 6px}
+}

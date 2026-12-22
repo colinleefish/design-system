@@ -1,0 +1,56 @@
+* {box-sizing:border-box}
+body {max-width:1180px;margin:auto;padding:0 4vw 32px;background:#fff;color:#191b1e}
+header,nav,.intro,.bar,.actions,.kicker,footer,.readout {display:flex;align-items:center;justify-content:space-between}
+header {padding:22px 0;font-weight:600}
+header span,.caption {font:11px/1.5 var(--ds-mono);color:var(--ds-muted);letter-spacing:.06em}
+a {text-decoration:none;color:inherit}
+nav {gap:8px 18px;justify-content:start;flex-wrap:wrap;border-block:1px solid var(--ds-line);padding:8px 0}
+nav a {font-size:13px;color:var(--ds-muted);padding:5px 7px}
+nav a:hover {color:black}
+nav a[aria-current] {background:#191b1e;color:white;border-radius:4px}
+.intro {justify-content:start;gap:8px 24px;flex-wrap:wrap;margin:24px 0 18px}
+h1,p {margin:0}
+h1 {font-size:23px;letter-spacing:-.04em}
+p {font-size:13px;color:var(--ds-muted)}
+.pair,.caption {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.caption {margin-top:12px}
+main {--ink:#1c1c19;--paper:#f2f1ec;--accent:#fc4b16;--button:#20201f;--on:#fff;--back:#e2e1da;--face:Arial,sans-serif;--curve:10px}
+section {container-type:inline-size;position:relative;aspect-ratio:1/1.06;overflow:hidden;font-family:var(--face);color:var(--ink)}
+.poster {background:var(--accent);color:#161613}
+.kicker,footer,strong,.poster svg {position:absolute;left:6%;width:88%}
+.kicker,footer {font-size:3cqw;font-weight:600;letter-spacing:-.03em}
+.kicker {top:5%}
+footer {bottom:5%;border-top:.36cqw solid;padding-top:2cqw}
+strong {top:11%;left:4.7%;font-size:27cqw;letter-spacing:-.075em;line-height:1;font-weight:700}
+.poster svg {top:39%;height:51%;overflow:visible}
+.stage {display:grid;place-items:center;background:var(--back)}
+article {width:67%;padding:5cqw;background:var(--paper);color:var(--ink);border-radius:var(--curve);box-shadow:0 2cqw 6cqw #0001;font-size:3cqw}
+.bar b {font-size:4cqw;letter-spacing:-.05em}
+#beats {display:flex;gap:1cqw}
+i {display:block;width:1.65cqw;height:1.65cqw;border-radius:50%;background:var(--ink);opacity:.2}
+i.on {background:var(--accent);opacity:1}
+button {font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;border-radius:calc(var(--curve)*.6)}
+button:active {transform:translateY(1px)}
+button:hover {filter:brightness(.9)}
+.readout {margin:4cqw 0 1cqw;text-align:center}
+.readout button {width:7cqw;height:7cqw;font-size:4cqw;border:1px solid #8886;border-radius:50%}
+output {display:block;font:500 13cqw/1 var(--face);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+small {font:2cqw var(--ds-mono);letter-spacing:.1em}
+.dial {width:40cqw;height:40cqw;position:relative;margin:0 auto -1cqw}
+.dial svg {width:100%;stroke:currentColor}
+.knob {position:absolute;inset:15%;border-radius:50%;background:var(--ink);transform:rotate(var(--angle))}
+.knob:before {content:"";position:absolute;top:7%;height:22%;left:48.5%;width:3%;background:var(--accent)}
+input {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}
+.dial:focus-within {outline:2px solid var(--accent);border-radius:50%}
+.actions {gap:2cqw}
+.actions button {flex:1;height:8.5cqw;font-weight:600;border:1px solid #8886}
+#play {background:var(--button);color:var(--on);border:0;flex:1.6}
+@media(max-width:760px){
+  .pair {grid-template-columns:1fr}
+  .stage {grid-row:1}
+  .caption {display:block}
+  .caption span:first-child {display:none}
+  nav {gap:4px}
+  header span {font-size:9px}
+  .intro {margin:14px 0}
+}

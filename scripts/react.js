@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict'
+export async function checkReact(page,url){
+  await page.setViewportSize({width:1120,height:850})
+  await page.goto(url+'react.html')
+  await page.waitForSelector('[role=img] svg path')
+  const rows=page.locator('tbody tr[aria-rowindex]')
+  await rows.first().waitFor()
+  assert(await rows.count()<50)
+  await page.click('th:nth-child(4) button')
+  assert.equal(await page.textContent('tbody tr[aria-rowindex] td:last-child'),'619')
+  await page.click('[data-primary]')
+  await page.waitForFunction(()=>document.querySelector('tbody tr[aria-rowindex]').offsetHeight===48)
+  await page.locator('.ds-grid').evaluate(el=>el.scrollTop=el.scrollHeight)
+  await page.waitForSelector('tr[aria-rowindex="10001"]')
+  await page.fill('input','worker-10000')
+  await page.waitForSelector('td:text("worker-10000")')
+  assert.equal(await rows.count(),1)
+  await page.fill('input','xyz')
+  await page.waitForSelector('td:text("没有匹配的记录")')
+  console.log('React: chart, sorting, row density, virtual scroll and filtering passed.')
+}

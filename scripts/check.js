@@ -1,3 +1,5 @@
+import { checkReact } from "./react.js"
+import { checkTable } from "./table.js"
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
@@ -32,6 +34,8 @@ try {
   await page.click('[type=reset]')
   assert.equal(await page.inputValue('#title'), 'Form and|rhythm.')
   console.log('Theme, viewport, title, export and reset passed.')
+  await checkReact(page, server.resolvedUrls.local[0])
+  await checkTable(page, server.resolvedUrls.local[0])
 } finally {
   await browser?.close()
   await server.close()

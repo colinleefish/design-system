@@ -5,3 +5,4 @@
 @import "@primer/primitives/dist/css/functional/themes/dark.css";
 @import "./theme.css";
 @import "./controls.css";
+@import "./table.css";

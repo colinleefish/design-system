@@ -1,0 +1,34 @@
+.openai {--fg:#181818;--primary:#171717;--edge:#dedede;--muted:#686868;--active:#ededed;--panel:white;--line:#ececec;--hover:#f7f7f7;--r:16px}
+.openai .frame,.japan .frame,.swiss .frame,.editorial .frame {border:none;border-radius:0}
+.openai .group,.fluent .group,.mix .group,.japan .group {gap:4px}
+:is(.openai,.fluent,.mix,.japan) .group button {border:none;border-radius:var(--r);padding-inline:9px}
+.openai h1 {font-weight:600}
+.anthropic {--bg:#faf9f5;--panel:#f2f0e9;--fg:#24231f;--primary:#a94829;--edge:#d8d5ca;--line:#e5e2d9;--muted:#69655e;--active:#f0e2d8;--hover:#f4efe5;--r:9px}
+.anthropic h1,.editorial h1,.japan h1 {font-family:Georgia,"Songti SC",serif;font-size:23px}
+.anthropic td button,.japan td button {font-weight:450}
+.fluent {--bg:#f6f7fb;--fg:#242424;--edge:#dedfe4;--line:#eeeeef;--panel:white;--active:#e5f1fc;--hover:#f0f5fc;--primary:#0f6cbd;--r:5px;font-family:"Segoe UI",system-ui,sans-serif}
+.fluent .frame {box-shadow:0 2px 6px #15326513;border:none;border-radius:9px}
+.fluent tbody tr,.fluent input,.fluent select {background:white}
+.fluent tbody tr:hover {background:var(--hover)}
+.fluent button[aria-pressed=true] {color:var(--primary)}
+.carbon {--r:0px;--primary:#0f62fe;--fg:#161616;--edge:#c6c6c6;--line:#dcdcdc;--muted:#393939;--active:#e0e0e0;--panel:#e0e0e0;--hover:#e5e5e5}
+.carbon .frame {border:0}
+.carbon tbody tr:not(:hover),.carbon input,.carbon select {background:#f4f4f4}
+.carbon input,.carbon select {border:0;border-bottom:1px solid #8d8d8d}
+.carbon button[aria-pressed=true] {background:#393939;color:white}
+.carbon td button {font-weight:400;color:#0043ce}
+.mix {--primary:#21221e;--panel:#efefea;--edge:#cfcec7;--fg:#22231f;--muted:#5e6059;--active:#f2f1ec;--hover:#f8f7ef;--r:3px}
+.mix button[aria-pressed=true] {box-shadow:inset 0 -3px #ed581d}
+.mix td:nth-child(n+4),.braun td:nth-child(n+4) {font:12px var(--ds-mono)}
+.swiss {--r:0px;--primary:black;--fg:#111;--panel:white;--edge:#aaa;--active:#ddd;--muted:#333;--line:#ddd;--hover:#f5f5f5}
+.swiss .frame {border-top:3px solid}
+.swiss th {border-bottom:1px solid black}
+.swiss h1 {font-weight:800}
+.braun {--r:4px;--bg:#e9e9e4;--primary:#33342f;--fg:#252621;--muted:#56564e;--panel:#dfdfd9;--edge:#bebfb6;--active:#cecec6;--line:#ddddd6;--hover:#fffae8}
+.braun tbody tr:not(:hover) {background:#f8f8f4}
+.braun :is(.tools,footer) button {box-shadow:0 1px 1px #0002,inset 0 1px #fff9}
+.japan {--bg:#fdfdfb;--fg:#273b42;--primary:#355760;--muted:#52696c;--r:3px;--edge:#d8e0df;--line:#e3e8e7;--active:#eaf1ef;--panel:#f3f6f5;--hover:#eff5f4}
+.editorial {--r:0px;--primary:#602434;--fg:#39262a;--muted:#735e5d;--bg:#fffdf8;--active:#f1e6de;--line:#ded6c7;--panel:#fffdf8;--hover:#f7f1e4;--edge:#b5a99e}
+.editorial .frame {border-top:3px double;border-bottom:1px solid}
+.editorial td button {font:15px Georgia,serif}
+.digital {color-scheme:dark;--bg:#17191e;--fg:#e0e3e7;--edge:#393e46;--muted:#a0aab6;--active:#333b48;--panel:#21252c;--hover:#232b35;--line:#2a2f37;--primary:#c4df91;--on:#14191a;--ok:#66d5ad;--warn:#ffc671;--bad:#ff8888;--r:4px;font:12px/1.45 var(--ds-mono)}

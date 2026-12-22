@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "colinleefish",
+  "homepage": "https://github.com/colinleefish/design-system",
+  "items": [
+    {
+      "name": "controls",
+      "type": "registry:component",
+      "title": "controls",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/controls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "data-table",
+      "dependencies": [
+        "@tanstack/react-table@8",
+        "@tanstack/react-virtual@3",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/data-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trend",
+      "type": "registry:component",
+      "title": "trend",
+      "dependencies": [
+        "echarts@6"
+      ],
+      "files": [
+        {
+          "path": "src/trend.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

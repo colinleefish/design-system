@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" class="ds" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo · 设计方向对照</title>
+<link rel="stylesheet" href="./styles/index.css">
+<link rel="stylesheet" href="./studies/layout.css">
+<link rel="stylesheet" href="./studies/themes.css">
+</head>
+<body>
+<header><a href="./demo.html">← 数据表对照</a><span>VISUAL STUDIES　/　01</span></header>
+<nav aria-label="选择设计方向"></nav>
+<main>
+<div class="intro"><h1></h1><p></p></div>
+<div class="pair">
+<section class="poster" lang="en">
+<div class="kicker"><span>Metronome</span><span>40 — 208 BPM</span></div>
+<strong>Tempo</strong>
+<svg viewBox="0 0 500 310" aria-hidden="true"></svg>
+<footer><span>Find your rhythm.</span><span>4 / 4</span></footer>
+</section>
+<section class="stage">
+<article>
+<div class="bar"><b>Tempo</b><div id="beats" aria-label="四拍指示器"><i></i><i></i><i></i><i></i></div></div>
+<div class="readout"><button aria-label="减慢" id="minus">−</button><div><output>96</output><small>BPM</small></div><button aria-label="加快" id="plus">+</button></div>
+<div class="dial">
+<svg viewBox="0 0 200 200" aria-hidden="true"></svg>
+<div class="knob"></div>
+<input type="range" min="40" max="208" value="96" aria-label="速度 BPM">
+</div>
+<div class="actions"><button id="tap">Tap</button><button id="play">▶　开始</button></div>
+</article>
+</section>
+</div>
+<div class="caption"><span>01　宣传海报</span><span>02　交互原型　·　左右拖动调速，连续点 Tap 测速</span></div>
+</main>
+<script type="module" src="./studies/main.js"></script>
+</body></html>

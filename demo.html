@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" class="ds" data-color-mode="light" data-light-theme="light" data-dark-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据表对照 · Design System</title>
+<link rel="stylesheet" href="./styles/index.css">
+<link rel="stylesheet" href="./data/table.css">
+<link rel="stylesheet" href="./data/themes.css">
+</head>
+<body>
+<header><a href="./">← Design System</a><span>数据密集型界面实验</span><a href="./tempo.html">节拍器与海报 ↗</a></header>
+<nav aria-label="视觉方向"></nav>
+<div class="note"><b></b><span></span></div>
+<main>
+<div class="title"><h1>服务概览</h1><span>过去 24 小时　·　模拟数据</span>
+<button id="csv">导出 CSV</button></div>
+<div class="tools">
+<div class="group" aria-label="按状态筛选" role="group"></div>
+<input type="search" aria-label="搜索服务" placeholder="搜索服务名称">
+<select id="region" aria-label="区域"><option value="">全部区域</option></select>
+<select id="density" aria-label="行高"><option value="32">紧凑 · 32</option><option value="40">标准 · 40</option><option value="48">宽松 · 48</option></select>
+</div>
+<div class="frame" tabindex="0" aria-label="服务列表，可横向滚动">
+<table aria-label="服务指标">
+<thead><tr></tr></thead><tbody></tbody>
+</table>
+</div>
+<footer><span role="status"></span><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer>
+<dialog aria-labelledby="name">
+<form method="dialog"><button>关闭</button></form>
+<h2 id="name"></h2><p></p><div id="chart"></div><div id="stats"></div>
+</dialog>
+</main>
+<script type="module" src="./data/table.js"></script>
+</body></html>

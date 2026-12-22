@@ -1,0 +1,8 @@
+.ds-grid { overflow:auto; border:1px solid var(--ds-line); border-radius:var(--ds-radius); font-size:13px; font-variant-numeric:tabular-nums }
+.ds-grid table { border-spacing:0; border-collapse:separate; width:100%; text-align:left; white-space:nowrap }
+.ds-grid thead { position:sticky; top:0; background:var(--ds-subtle); color:var(--ds-muted); z-index:1 }
+.ds-grid :is(td,th) { padding:0 12px }
+.ds-grid th { height:34px; font-weight:500 }
+.ds-grid tr:not([aria-hidden]) td { border-top:1px solid var(--ds-line) }
+.ds-grid button { background:none; color:inherit; font:inherit; display:inline-flex; gap:4px; align-items:center; border:0; padding:0; cursor:pointer }
+.ds-grid tbody tr:hover { background:var(--ds-subtle) }
