@@ -11,6 +11,6 @@ export const art = {
   editorial:repeat(16,i=>`<ellipse cx="250" cy="155" rx="211" ry="58" transform="rotate(${i*5-38} 250 155)" fill="none" stroke="currentColor" stroke-width="1.6"/>`),
   digital:repeat(41,i=>{const h=12+258*Math.pow(Math.cos(i*.36),4)*Math.sin(i*Math.PI/40)
     return `<path d="M${10+i*12} ${155-h/2}v${h}" stroke="currentColor" stroke-dasharray="5 3" stroke-width="8"/>`}),
-  primer:repeat(5,y=>repeat(9,x=>circle(30+x*55,43+y*55,21,['#303842','#19477e','#0969da','#54aeff','#b6e3ff'][Math.max(0,4-Math.abs(y-Math.round(2+2*Math.sin(x))))]))),
+  graphite:repeat(5,y=>repeat(9,x=>circle(30+x*55,43+y*55,21,['#303842','#3f3f46','#71717a','#a1a1aa','#e4e4e7'][Math.max(0,4-Math.abs(y-Math.round(2+2*Math.sin(x))))]))),
   fluent:repeat(12,i=>`<rect x="${34+i*34}" y="${125-95*Math.sin(i*.52)}" width="55" height="142" rx="27" fill="hsl(${200+i*4} 87% ${72-i*2}%)" stroke="#ffffff88" transform="rotate(18 ${60+i*34} 155)"/>`)
 }

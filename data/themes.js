@@ -1,5 +1,5 @@
 const themes = {
-  primer:['Primer','浅灰表头和细边框划分区域，主操作用蓝色。'],
+  graphite:['Colin UI','浅灰表头和细边框划分区域，主操作用石墨黑。'],
   openai:['OpenAI','弱化外框，用黑白对比和圆形控件突出操作。'],
   anthropic:['Anthropic','暖纸色、陶土色与衬线标题，数字保留等宽排列。'],
   fluent:['Fluent 2','用浅蓝选中态和轻微阴影区分工具栏与内容。'],
@@ -21,7 +21,7 @@ export function initThemes(){
   }
   function change(){
     const hash=location.hash.slice(1)
-    const key=Object.hasOwn(themes,hash)?hash:'primer'
+    const key=Object.hasOwn(themes,hash)?hash:'graphite'
     document.querySelector('main').className=key
     document.querySelector('.note b').textContent=themes[key][0]+' · 风格模拟'
     document.querySelector('.note span').textContent=themes[key][1]

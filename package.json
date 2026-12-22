@@ -1,21 +1,22 @@
 {
   "name": "@colinleefish/design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Primer-based styles and templates for Colin's desktop and web products",
+  "description": "Colin UI · Graphite theme and React components based on shadcn/ui",
   "type": "module",
   "exports": {
     "./styles": "./styles/index.css",
     ".": {
       "types": "./lib/index.d.ts",
       "import": "./lib/index.js"
-    }
+    },
+    "./tailwind": "./styles/tailwind.css"
   },
   "files": [
     "styles",
     "DESIGN.md",
-    "templates",
-    "lib"
+    "lib",
+    "SHADCN-LICENSE.md"
   ],
   "scripts": {
     "dev": "vite",
@@ -26,13 +27,13 @@
     "prepack": "npm run build:lib"
   },
   "dependencies": {
-    "@primer/primitives": "^11.10.1",
-    "@radix-ui/react-slot": "^1.5.4",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/react-virtual": "^3.15.4",
     "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "echarts": "^6.1.0",
     "lucide-react": "^1.95.0",
+    "radix-ui": "^1.9.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
@@ -41,12 +42,12 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vite": "^8.4.5",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "vite": "^8.4.5"
   },
   "peerDependencies": {
     "react": "^19.0.0",

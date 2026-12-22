@@ -42,11 +42,11 @@
 .digital article {border:1px solid #40444c}
 .digital .knob {background:#292e34;border:1px solid #51565b}
 .digital output {color:var(--accent)}
-.primer {--paper:var(--ds-surface);--back:var(--ds-subtle);--ink:var(--ds-text);--button:var(--ds-action);--accent:var(--ds-accent);--face:var(--ds-font);--curve:var(--ds-radius)}
-.primer .poster {background:var(--ink);color:white}
-.primer strong,.fluent strong {font-size:23cqw;letter-spacing:-.065em}
-.primer article {border:1px solid var(--ds-line);box-shadow:none}
-.primer .knob {background:var(--ds-subtle);border:1px solid var(--ds-line)}
+.graphite {--paper:var(--ds-surface);--back:var(--ds-subtle);--ink:var(--ds-text);--button:var(--ds-action);--accent:var(--ds-accent);--face:var(--ds-font);--curve:var(--ds-radius)}
+.graphite .poster {background:var(--ink);color:white}
+.graphite strong,.fluent strong {font-size:23cqw;letter-spacing:-.065em}
+.graphite article {border:1px solid var(--ds-line);box-shadow:none}
+.graphite .knob {background:var(--ds-subtle);border:1px solid var(--ds-line)}
 .fluent {--paper:#ffffffc9;--accent:#0f6cbd;--button:#0f6cbd;--face:"Segoe UI",system-ui,sans-serif;--curve:12px}
 .fluent .poster,.fluent .stage {background:radial-gradient(ellipse at 88% 76%,#baa4f8,transparent 56%),linear-gradient(135deg,#eef7ff,#92cef9);color:#122b54}
 .fluent article {border:1px solid #fff;box-shadow:0 1cqw 3cqw #16477928,0 1px 3px #0001}

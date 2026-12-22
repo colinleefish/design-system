@@ -7,7 +7,7 @@ const styles = {
   japan:['日式极简','留白拉开文字与图形的距离，细线表现节拍的起伏。'],
   editorial:['编辑出版','酒红、奶油色与斜体衬线字，借用唱片内页的版式。'],
   digital:['数字工具','等宽数字、分段波形与高亮读数，适合暗色工作台。'],
-  primer:['Primer','直接使用 Primer 的明亮主题变量，保留清晰的边界和层级。'],
+  graphite:['Colin UI','采用 Graphite 主题，保留清晰的边界和层级。'],
   fluent:['Fluent 2','参考 Fluent 2 的色彩与浮层。此处为 CSS 视觉示意，未引入官方组件。']
 }
 for (const [key,[name]] of Object.entries(styles)) {

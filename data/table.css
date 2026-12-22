@@ -12,7 +12,7 @@ nav a[aria-current] {background:var(--ds-text);color:white}
 .note b {color:var(--ds-text)}
 main {
  --bg:var(--ds-surface);--fg:var(--ds-text);--muted:var(--ds-muted);--edge:var(--ds-line);
- --panel:var(--ds-subtle);--primary:var(--ds-action);--active:var(--bgColor-accent-muted);
+ --panel:var(--ds-subtle);--primary:var(--ds-action);--active:var(--ds-selection);
  --r:6px;--line:#e5e8eb;--row:32px;--hover:#f3f7fb;--ok:#177344;--warn:#945400;--bad:#c12831;
  background:var(--bg);color:var(--fg);padding:20px;border:1px solid var(--edge);border-radius:var(--r);
  font:13px/1.45 var(--ds-font);font-variant-numeric:tabular-nums
@@ -75,3 +75,4 @@ dialog form {float:right}
  footer {gap:6px}
  footer button {padding:0 6px}
 }
+.ds main :is(h1,h2) {color:var(--fg)}

@@ -8,9 +8,10 @@
       "type": "registry:component",
       "title": "controls",
       "dependencies": [
-        "@radix-ui/react-slot",
+        "radix-ui",
         "class-variance-authority",
-        "tailwind-merge"
+        "tailwind-merge",
+        "clsx"
       ],
       "files": [
         {

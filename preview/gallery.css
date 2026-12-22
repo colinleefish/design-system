@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "../styles/tailwind.css";
+* {border-color:var(--ds-line)}
+button:not(:disabled),[role=menuitem] {cursor:pointer}
+.ds-button,.line {display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ds-button {justify-content:center;gap:6px}
+.ds-button svg,header svg {width:16px;height:16px}
+.line {width:100%}
+header {padding:16px 0;border-bottom:1px solid var(--ds-line)}
+header a:hover {text-decoration:underline}
+main {margin:auto;max-width:1080px;padding:0 4vw 40px}
+h1 {font-size:26px;font-weight:650;letter-spacing:-.03em;margin:24px 0 4px}
+p,.meta {font-size:13px;color:var(--ds-muted)}
+h2 {font-size:15px;font-weight:600}
+section {min-width:0}
+.examples {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 16px}
+section>.line+.line {margin-top:16px}
+.meta {margin-left:auto;font-size:12px}
+label.line {cursor:pointer}
+.ds-grid {margin-top:14px}
+.ds-grid :is(th,td):nth-child(n+3){text-align:right}
+.ds-grid td:first-child {font-weight:500}
+[data-slot=dialog-content],[data-slot=dropdown-menu-content]{border:1px solid var(--ds-line)}
+[data-slot=dialog-content] {max-width:min(400px,92vw)}
+.ds-input {max-width:100%;min-width:0}
+@media(max-width:800px){.examples{grid-template-columns:1fr}main{padding-inline:12px}.meta{margin-left:0}}

@@ -30,7 +30,7 @@ function App(){
     </section>
     <div className="flex items-center gap-2 flex-wrap">
       <Input type="search" aria-label="筛选" placeholder="搜索实例、区域或数值" value={filter} onChange={e=>setFilter(e.target.value)}/>
-      <Button onClick={()=>setFilter('')}>清空</Button>
+      <Button variant="secondary" onClick={()=>setFilter('')}>清空</Button>
       <Button variant="primary" onClick={()=>setCompact(!compact)}>{compact?'切换宽松':'切换紧凑'}</Button>
       <span className="ml-auto">共 10,000 条模拟记录</span>
     </div>

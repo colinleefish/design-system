@@ -1,26 +1,144 @@
-/* Place .ds and the Primer theme attributes on the same element. */
+/* Colin UI: Graphite */
+.ds {
+  --ds-surface: #fff;
+  --ds-subtle: #f7f7f8;
+  --ds-text: #303036;
+  --ds-muted: #71717a;
+  --ds-line: #e4e4e7;
+  --ds-action: #27272a;
+  --ds-heading: #18181b;
+  --ds-on-action: #fff;
+  --ds-accent: #27272a;
+  --ds-danger: #cf222e;
+  --ds-selection: #e4e4e7;
+}
+.ds.dark, .ds[data-color-mode="dark"] {
+  --ds-surface: #18181b;
+  --ds-subtle: #222225;
+  --ds-text: #e4e4e7;
+  --ds-muted: #a1a1aa;
+  --ds-line: #3f3f46;
+  --ds-action: #e4e4e7;
+  --ds-heading: #fafafa;
+  --ds-on-action: #18181b;
+  --ds-accent: #fafafa;
+  --ds-danger: #da3633;
+  --ds-selection: #3f3f46;
+}
+@media (prefers-color-scheme: dark) {
+  .ds[data-color-mode="auto"] {
+  --ds-surface: #18181b;
+  --ds-subtle: #222225;
+  --ds-text: #e4e4e7;
+  --ds-muted: #a1a1aa;
+  --ds-line: #3f3f46;
+  --ds-action: #e4e4e7;
+  --ds-heading: #fafafa;
+  --ds-on-action: #18181b;
+  --ds-accent: #fafafa;
+  --ds-danger: #da3633;
+  --ds-selection: #3f3f46;
+  }
+}
 .ds {
   --ds-font: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --ds-display: var(--ds-font);
-  --ds-mono: var(--fontStack-monospace);
-  --ds-surface: var(--bgColor-default);
-  --ds-subtle: var(--bgColor-muted);
-  --ds-text: var(--fgColor-default);
-  --ds-muted: var(--fgColor-muted);
-  --ds-line: var(--borderColor-default);
-  --ds-accent: var(--fgColor-accent);
-  --ds-action: var(--bgColor-accent-emphasis);
-  --ds-on-action: var(--fgColor-onEmphasis);
-  --ds-radius: var(--base-size-6);
-  --ds-gap: var(--base-size-8);
-  --ds-control: var(--base-size-32);
-  font: 400 .875rem/1.5 var(--ds-font);
+  --ds-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-radius: .375rem;
+  --ds-control: 2rem;
+  --ds-gap: .5rem;
+  --font-sans: var(--ds-font);
+  --font-heading: var(--ds-display);
+  --font-mono: var(--ds-mono);
+  --radius: var(--ds-radius);
   color: var(--ds-text);
   background: var(--ds-surface);
+  font: 400 .875rem/1.5 var(--ds-font);
+  --background: var(--ds-surface);
+  --foreground: var(--ds-text);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--ds-action);
+  --primary-foreground: var(--ds-on-action);
+  --secondary: var(--ds-subtle);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--ds-subtle);
+  --muted-foreground: var(--ds-muted);
+  --accent: var(--ds-subtle);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--ds-danger);
+  --input: var(--ds-line);
+  --border: var(--ds-line);
+  --ring: var(--ds-accent);
+  --surface: var(--ds-subtle);
+  --surface-foreground: var(--foreground);
+  --code: var(--ds-subtle);
+  --code-foreground: var(--foreground);
+  --sidebar: var(--ds-subtle);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--ds-on-action);
+  --sidebar-border: var(--border);
+  --sidebar-accent: var(--ds-selection);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-ring: var(--ring);
 }
-.ds[data-color-mode="light"] { color-scheme: light }
-.ds[data-color-mode="dark"] { color-scheme: dark }
-.ds[data-color-mode="auto"] { color-scheme: light dark }
-/* Keep rem-based Primer sizes relative to the user's browser preference. */
-:root.ds { font-size: 100% }
-:root.ds body { font-size: .875rem }
+.ds body {
+  font-family: var(--font-sans);
+}
+.ds
+  :is(
+    [data-slot="button"][data-size="default"],
+    [data-slot="input"],
+    [data-slot="select-trigger"][data-size="default"]
+  ) {
+  height: var(--ds-control);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+}
+.ds [data-slot="table"] {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ds
+  :is([data-slot="table-head"], [data-slot="table-cell"]) {
+  height: 32px;
+  padding-block: 4px;
+}
+.ds [data-slot="table-header"] {
+  background: var(--ds-subtle);
+}
+.ds
+  :is(h1, h2, h3, h4, h5, h6, [data-slot="card-title"]) {
+  color: var(--ds-heading);
+}
+.ds
+  :is(p a:not([data-slot]), [data-variant="link"], a[aria-current="page"]) {
+  color: var(--ds-accent);
+}
+.ds
+  :is(
+    [data-slot="table-row"][data-state="selected"],
+    [data-slot="select-item"][data-state="checked"],
+    [data-slot="tabs-trigger"][data-state="active"],
+    button[aria-pressed="true"]
+  ) {
+  background-color: var(--ds-selection);
+  color: var(--ds-accent);
+}
+.ds ::selection {
+  background: var(--ds-selection);
+  color: var(--ds-heading);
+}
+.ds :is(p a:not([data-slot]), [data-variant="link"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root.ds {font-size:100%}
+:root.ds body {font-size:.875rem;color:var(--foreground)}
+.ds.dark,.ds[data-color-mode="dark"] {color-scheme:dark}
+.ds[data-color-mode="auto"] {color-scheme:light dark}
+.ds[data-color-mode="light"] {color-scheme:light}

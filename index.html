@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="ds" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
+<html lang="zh-CN" class="ds" data-color-mode="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,6 +9,7 @@
 </head>
 <body>
   <header><b><i></i> colinleefish / design-system</b>
+    <a href="./gallery.html" style="color:var(--ds-accent)">组件展厅 ↗</a>
     <a href="./react.html" style="color:var(--ds-accent)">React 组件 ↗</a>
     <a href="./demo.html" style="color:var(--ds-accent)">数据表设计对照 ↗</a>
     <select class="ds-input" aria-label="主题" id="mode">
@@ -17,29 +18,17 @@
   </header>
   <main>
     <h1>Design System</h1>
-    <p>以 GitHub Primer 为基础的设计规范、界面样式和宣传素材。</p>
+    <p>Colin UI · 基于 shadcn/ui 的 Graphite 主题和 React 组件。</p>
     <h2>01　基础样式</h2>
     <div class="grid">
       <section class="ds-panel">
         <h3>文字与数字</h3>
         <strong>字形与节奏 Form &amp; rhythm</strong>
         <p>正文使用系统字体，适配中英文混排。</p>
-        <code>0123456789　Aa Bb Cc　#0969DA</code>
+        <code>0123456789　Aa Bb Cc　#27272A</code>
       </section>
       <section class="ds-panel"><h3>语义色</h3><div id="colors"></div></section>
     </div>
-    <h2>02　界面控件</h2>
-    <form class="ds-panel" id="editor">
-      <label for="title">封面标题（用 | 换行）</label>
-      <input class="ds-input" id="title" value="Form and|rhythm." maxlength="30" required>
-      <button class="ds-button" data-primary>更新封面</button>
-      <button class="ds-button" type="reset">重置</button>
-      <output aria-live="polite"></output>
-    </form>
-    <div class="row"><h2>03　宣传模板</h2>
-      <button class="ds-button" id="export">导出 PNG</button>
-    </div>
-    <img id="cover" alt="可编辑的抽象线条封面" width="1600" height="900">
   </main>
   <script type="module" src="./preview/page.js"></script>
 </body>
