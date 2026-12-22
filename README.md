@@ -1,8 +1,8 @@
-# Design System
+# Colin UI
 
-Colin UI 基于 shadcn/ui，提供适配 React 19 的 Graphite 主题、紧凑表格和组件示例。打开 `/gallery.html` 查看展厅。
+基于 shadcn/ui 的 React 19 设计系统，面向数据密集型桌面和 Web 应用。提供 Graphite 明暗主题、紧凑控件、虚拟滚动表格和趋势图。
 
-[设计规范](DESIGN.md) · [主题变量](styles/theme.css) · [控件](styles/controls.css)
+[设计规范](DESIGN.md) · [主题变量](styles/theme.css) · [React 示例](preview/react.tsx)
 
 ## 本地预览
 
@@ -13,74 +13,23 @@ npm ci
 npm run dev
 ```
 
-打开终端输出的地址，可切换浅色、深色和跟随系统。
-
-- `npm run build` 构建静态预览到 dist。
-- `npm test` 构建后使用本机 Google Chrome 检查主题、窄屏、React 组件和数据表交互。
+在终端显示的本地地址下访问 `/gallery.html` 查看组件，或访问 `/react.html` 体验万行表格。
 
 ## React 接入
 
-UI 组件仅支持 React。要求 React 19 和 React DOM 19。打开 `/react.html` 查看 10,000 行虚拟表格与图表。
-
-在本仓库运行 `npm pack`，然后在使用方安装生成的本地包。仓库公开，包未发布到 npm。
+需要 React 19 和 React DOM 19。组件包尚未发布到 npm。在本仓库运行 `npm pack`，然后在应用项目中安装生成的 `.tgz` 文件。
 
 ```sh
 npm install ../design-system/colinleefish-design-system-0.3.0.tgz
 ```
 
-在 Vite 的入口文件引入一次。
-
-```js
-import '@colinleefish/design-system/styles'
-```
-
-在 index.html 的根元素上配置主题。保留原有的 lang 和其他属性。
-
-```html
-<html class="ds" data-color-mode="auto">
-```
+在应用入口引入样式，按需导入组件。
 
 ```jsx
-import { Button, Input } from "@colinleefish/design-system"
-
-export function Editor() {
-  return <><Input aria-label="名称" /><Button variant="primary">保存</Button></>
-}
+import '@colinleefish/design-system/styles'
+import { Button, Input, DataTable, Trend } from '@colinleefish/design-system'
 ```
 
-将 data-color-mode 设为 light 或 dark 可强制主题。把以下覆盖放在公共样式之后。自选字体需由应用提供。
+Tailwind CSS 4 项目可改用 `@import "@colinleefish/design-system/tailwind";`，放在全局 CSS 的 `@import "tailwindcss";` 之后。
 
-```css
-.ds {
-  --ds-font: Inter, system-ui, sans-serif;
-  --ds-display: Georgia, serif;
-  --ds-radius: 8px;
-}
-```
-
-样式以 .ds 为作用域。Tailwind CSS 4 项目可在全局 CSS 的 @import "tailwindcss" 之后引入 `@import "@colinleefish/design-system/tailwind";`，替代普通 styles 入口，并覆盖原有 shadcn 主题。完整的 shadcn 变体需要 Tailwind。
-
-## 设计实验
-
-运行 `npm run dev` 后访问 `/demo.html` 体验服务数据表，访问 `/tempo.html` 对照节拍器和海报。两组实验都独立于公共样式。所有数据均为合成样例。
-
-[六版并排预览](data/compare.png) · [样式变量](data/themes.css)
-
-数据表用同一份 HTML 和交互逻辑模拟 11 种视觉方向。主题名称指参考来源，未安装各家的官方表格组件。点击服务名称查看详情，点击表头排序。趋势图按行缩放，只比较走势，跨行比较请使用 P95 数值列。
-
-- [Carbon Data Table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/specifications) 用于参考行高与工具栏。
-- [Fluent 2](https://fluent2.microsoft.design/components/web/react/core/list/usage/) 用于参考列表和表格的使用场景。
-- [OpenAI Apps SDK UI](https://github.com/openai/apps-sdk-ui) 面向 ChatGPT 应用。此处借鉴中性色与控件轮廓。
-- [Anthropic 品牌指南](https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md) 用于色彩和字体参考。表格布局为本项目自行设计。
-
-## React 组件与 shadcn Registry
-
-[React 示例](preview/react.tsx) 使用 Tailwind CSS 4 布局。普通 CSS 支持基础按钮和输入框。Button 支持 asChild，Input 透传原生属性。DataTable 使用 TanStack Table 8 与 Virtual 3，支持单层表头、固定行高、全局过滤和列排序。Trend 使用 ECharts SVG 渲染。
-
-如需自行修改组件源码，可在本地构建 Registry。先运行 `npm run build`，再运行 `npm run preview -- --port 4291 --strictPort`。在已经初始化 shadcn 的 React 项目执行以下命令。
-
-```sh
-npx shadcn add http://localhost:4291/r/controls.json http://localhost:4291/r/data-table.json http://localhost:4291/r/trend.json
-```
-
-Registry 分发本项目定制的组件代码。仍需引入上面的公共样式，也可以复制 styles 目录。生成文件位于 public/r，未部署公共 Registry 服务。
+给 HTML 根元素添加 `class="ds"` 和 `data-color-mode="auto"`。将 `auto` 改为 `light` 或 `dark` 可固定主题。
